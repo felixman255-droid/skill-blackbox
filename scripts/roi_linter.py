@@ -5,7 +5,7 @@
 Crosses the passive token cost of every installed skill with the real usage
 observed in recent session logs, then reports four classes of problem:
 
-* ``quarantine``      - zero hits and a large always-on footprint;
+* ``quarantine``      - zero hits and a large description or body footprint;
 * ``nonstandard_key`` - frontmatter keys outside the agentskills.io spec;
 * ``broken_link``     - a relative markdown link that does not resolve;
 * ``absolute_path``   - a hardcoded ``C:\\Users\\...``, ``/Users/...`` or
@@ -205,7 +205,7 @@ def render(report: Dict[str, Any]) -> str:
 
     quarantine = [row for row in report["skills"] if row["quarantine"]]
     if quarantine:
-        lines.append("QUARANTINE CANDIDATES  (0 hits, large always-on footprint)")
+        lines.append("QUARANTINE CANDIDATES  (0 hits, large description or body footprint)")
         for row in quarantine:
             lines.append(
                 "  - %-30s  %d hits  ~%d passive / ~%d body tokens"
