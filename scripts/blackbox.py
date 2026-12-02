@@ -8,17 +8,18 @@ Health Score from 0 to 100 and prints a shareable ASCII report:
     +------------------------------------------------------------------+
     |                  SKILL BLACKBOX // AUDIT REPORT                  |
     +------------------------------------------------------------------+
-    |  ECOSYSTEM HEALTH SCORE : 64 / 100  [NEEDS TUNING]               |
+    |  ECOSYSTEM HEALTH SCORE : 68 / 100  [NEEDS TUNING]               |
     ...
 
-Scoring (all deductions are capped so the score never goes below zero):
+Scoring: each category is density-normalised by 10 / max(skills, 10) and
+capped, so the floor is 15/100 and large ecosystems keep a usable range:
 
-    -12  per HIGH trigger collision
-     -5  per MEDIUM trigger collision
-     -6  per broad hijacker (no exclusion clause)
-     -4  per quarantine candidate (0 hits, large footprint)
-     -3  per parity problem (agent-specific token, hardcoded path, link)
-     -2  per session retry loop, capped at -20
+    -12  per HIGH trigger collision      (cap -30)
+     -5  per MEDIUM trigger collision    (cap -15)
+     -6  per broad hijacker              (cap -15)
+     -4  per quarantine candidate        (cap -10)
+     -3  per parity problem              (cap -10)
+     -2  per session retry loop          (cap  -5)
 
 Usage:
     python scripts/blackbox.py [--extra-dir DIR] [--json] [--fail-under 70]

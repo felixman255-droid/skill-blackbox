@@ -13,7 +13,7 @@ marker such as "Do NOT trigger" or "not for"). HIGH is >= 0.32, MEDIUM is
 >= 0.18.
 
 A skill is a *broad hijacker* when its description has no exclusion clause
-and either lists four or more generic task verbs or runs past forty words.
+and either lists four or more generic task verbs or runs past sixty words.
 
 Usage:
     python scripts/collision_radar.py [--extra-dir DIR] [--home DIR] [--json]
